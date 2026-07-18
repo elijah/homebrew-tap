@@ -1,0 +1,44 @@
+name: Homebrew Tap CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+
+      - name: Install Homebrew
+        run: |
+          /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+          echo '# Set up Homebrew in PATH' >> $GITHUB_ENV
+          echo "/home/linuxbrew/.linuxbrew/bin" >> $GITHUB_PATH
+          echo "/home/linuxbrew/.linuxbrew/share/man" >> $GITHUB_ENV
+          echo "/home/linuxbrew/.linuxbrew/share/info" >> $GITHUB_ENV
+          eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+
+      - name: Install dependencies
+        run: |
+          brew update
+          brew install gcc
+
+      - name: Audit formulas
+        run: |
+          brew tap homebrew/core
+          brew tap-actions audit-strict Formula/agent-skills-manager.rb
+          brew tap-actions audit-strict Formula/skillmo.rb
+
+      - name: Test formulas
+        run: |
+          brew test agent-skills-manager
+          brew test skillmo

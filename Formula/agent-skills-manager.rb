@@ -2,7 +2,7 @@ class AgentSkillsManager < Formula
   desc "Manage all your AI agent skills from a single dashboard"
   homepage "https://github.com/umutbozdag/agent-skills-manager"
   url "https://github.com/umutbozdag/agent-skills-manager/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "TODO: Replace with actual sha256 from release"
+  sha256 "3aa0ad01b1afd986642fc83985cd0d2da8efc11790aacaa8bbb240c7f05fc6f6"
   license "MIT"
   head "https://github.com/umutbozdag/agent-skills-manager.git", branch: "main"
 
@@ -30,6 +30,6 @@ class AgentSkillsManager < Formula
   end
 
   test do
-    assert_match "Agent Skills Manager", shell_output("#{bin}/agent-skills-manager --help 2>&1", 1)
+    assert_match "Agent Skills Manager", shell_output("#{bin}/agent-skills-manager --help 2>&1", 0)
   end
 end
